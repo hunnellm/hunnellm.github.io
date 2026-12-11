@@ -1,23 +1,22 @@
 featured:
 - {name: 'Transmission Zero Forcing (2026), with A. Berliner, C. Bozeman, K. Collins, M. Flagg, and V. Furst. Under review, DGMT.', url: 'https://arxiv.org/abs/2606.22246'}
-- {name: 'Zero forcing propagation time intervals and graphs with fixed propagation time (2026), with D. Ferrero, H.T. Hall, and L. Hogben. Australasian Journal of Combinatorics.', url: 'https://arxiv.org/abs/2511.16335'}
-- {name: 'Machine Learning Applied to the Minimum Rank Problem (2026), with J. Hutchens and K. Urgo. Under review, IEEE MLBD 2026 Conference.'}
-- {name: 'Fault Tolerant Zero Forcing (2026). Under review.', url: 'https://arxiv.org/abs/2509.07854'}
-- {name: 'A Universal Approach to Reconfiguration of Graph Vertex Parameters for Token Jumping and Token Sliding (2026). Accepted pending revisions, La Matematica.', url: 'https://arxiv.org/abs/2501.03642'}
-- {name: 'The Classification of Graphs on 8 Vertices with Coinciding Zero Forcing Number and Maximum Nullity (2025). Electronic Journal of Linear Algebra, 41 (2025), 643–668.', url: 'https://journals.uwyo.edu/index.php/ela/article/view/9635'}
-- {name: 'Topological Symmetry Groups of the Generalized Petersen Graphs (2025), with A. Alvarez, E. Davis, E. Flapan, J. Hutchens, P. Lewis, C. Price, and R. Vanderpool. Algebraic and Geometric Topology.', url: 'https://msp.org/agt/2025/25-8/p13.xhtml'}
+- {name: 'Fault Tolerant Zero Forcing (2026), with A. Brown, Z. Toomer-Sanders, and S. Weber. Under review.', url: 'https://arxiv.org/abs/2509.07854'}
+- {name: 'A Universal Approach to Reconfiguration of Graph Vertex Parameters for Token Jumping and Token Sliding (2026), with N.H. Bong, M. Flagg, J. Hutchens, R. Moruzzi Jr., H. Schuerger, and B. Small. La Matematica, 6(1), Article 1.', url: 'https://doi.org/10.1007/s44007-026-00258-1'}
+- {name: 'Zero forcing propagation time intervals and graphs with fixed propagation time (2026), with D. Ferrero, H.T. Hall, L. Hogben, and B. Small. Accepted, Australasian Journal of Combinatorics.', url: 'https://arxiv.org/abs/2511.16335'}
+- {name: 'The Classification of Graphs on 8 Vertices with Coinciding Zero Forcing Number and Maximum Nullity (2025), with W. Barrett, J. Hutchens, and J. Sinkovic. Electronic Journal of Linear Algebra, 41 (2025), 643–668.', url: 'https://doi.org/10.13001/ela.2025.9635'}
+- {name: 'Topological Symmetry Groups of the Generalized Petersen Graphs (2025), with A. Álvarez, E. Flapan, J. Hutchens, E. Lawrence, P. Lewis, C. Price, and R. Vanderpool. Algebraic and Geometric Topology, 25(8) (2025), 4921–4947.', url: 'https://doi.org/10.2140/agt.2025.25.4921'}
+- {name: 'New Structures and Their Applications to Variants of Zero Forcing and Propagation Time (2025), with L. Hogben, K. Liu, H. Schuerger, B. Small, and Y. Zhang. Electronic Journal of Combinatorics, 32(2), P2.19.', url: 'https://doi.org/10.37236/12237'}
 
 index:
 - {name: 'Transmission Zero Forcing (2026), with A. Berliner, C. Bozeman, K. Collins, M. Flagg, and V. Furst. Under review, DGMT.', url: 'https://arxiv.org/abs/2606.22246'}
-- {name: 'Zero forcing propagation time intervals and graphs with fixed propagation time (2026), with D. Ferrero, H.T. Hall, and L. Hogben. Australasian Journal of Combinatorics.', url: 'https://arxiv.org/abs/2511.16335'}
-- {name: 'Machine Learning Applied to the Minimum Rank Problem (2026), with J. Hutchens and K. Urgo. Under review, IEEE MLBD 2026 Conference.'}
-- {name: 'Fault Tolerant Zero Forcing (2026). Under review.', url: 'https://arxiv.org/abs/2509.07854'}
-- {name: 'A Universal Approach to Reconfiguration of Graph Vertex Parameters for Token Jumping and Token Sliding (2026). Accepted pending revisions, La Matematica.', url: 'https://arxiv.org/abs/2501.03642'}
-- {name: 'The Classification of Graphs on 8 Vertices with Coinciding Zero Forcing Number and Maximum Nullity (2025). Electronic Journal of Linear Algebra, 41 (2025), 643–668.', url: 'https://journals.uwyo.edu/index.php/ela/article/view/9635'}
-- {name: 'Topological Symmetry Groups of the Generalized Petersen Graphs (2025), with A. Alvarez, E. Davis, E. Flapan, J. Hutchens, P. Lewis, C. Price, and R. Vanderpool. Algebraic and Geometric Topology.', url: 'https://msp.org/agt/2025/25-8/p13.xhtml'}
-- {name: 'New Structures and Their Applications to Variants of Zero Forcing and Propagation Time (2025). Electronic Journal of Combinatorics, 32(2), P2.19.', url: 'https://doi.org/10.37236/12237'}
-- {name: 'Fixed Point Groups of Involutions of O(q,k) for a Field of Characteristic 2 (2025), with J. Hutchens. Linear and Multilinear Algebra.', url: 'https://www.tandfonline.com/doi/full/10.1080/03081087.2024.2340743'}
-- {name: 'Upper Bounds for Positive Semidefinite Propagation Time (2022). Discrete Mathematics.', url: 'https://doi.org/10.1016/j.disc.2022.112967'}
+- {name: 'Fault Tolerant Zero Forcing (2026), with A. Brown, Z. Toomer-Sanders, and S. Weber. Under review.', url: 'https://arxiv.org/abs/2509.07854'}
+- {name: 'A Universal Approach to Reconfiguration of Graph Vertex Parameters for Token Jumping and Token Sliding (2026), with N.H. Bong, M. Flagg, J. Hutchens, R. Moruzzi Jr., H. Schuerger, and B. Small. La Matematica, 6(1), Article 1.', url: 'https://doi.org/10.1007/s44007-026-00258-1'}
+- {name: 'Zero forcing propagation time intervals and graphs with fixed propagation time (2026), with D. Ferrero, H.T. Hall, L. Hogben, and B. Small. Accepted, Australasian Journal of Combinatorics.', url: 'https://arxiv.org/abs/2511.16335'}
+- {name: 'The Classification of Graphs on 8 Vertices with Coinciding Zero Forcing Number and Maximum Nullity (2025), with W. Barrett, J. Hutchens, and J. Sinkovic. Electronic Journal of Linear Algebra, 41 (2025), 643–668.', url: 'https://doi.org/10.13001/ela.2025.9635'}
+- {name: 'Topological Symmetry Groups of the Generalized Petersen Graphs (2025), with A. Álvarez, E. Flapan, J. Hutchens, E. Lawrence, P. Lewis, C. Price, and R. Vanderpool. Algebraic and Geometric Topology, 25(8) (2025), 4921–4947.', url: 'https://doi.org/10.2140/agt.2025.25.4921'}
+- {name: 'New Structures and Their Applications to Variants of Zero Forcing and Propagation Time (2025), with L. Hogben, K. Liu, H. Schuerger, B. Small, and Y. Zhang. Electronic Journal of Combinatorics, 32(2), P2.19.', url: 'https://doi.org/10.37236/12237'}
+- {name: 'Fixed Point Groups of Involutions of O(q,k) for a Field of Characteristic 2 (2025), with J. Hutchens. Linear and Multilinear Algebra, 73(2).', url: 'https://doi.org/10.1080/03081087.2024.2340743'}
+- {name: 'Upper Bounds for Positive Semidefinite Propagation Time (2022), with L. Hogben, K. Liu, H. Schuerger, B. Small, and Y. Zhang. Discrete Mathematics, 345, 112967.', url: 'https://doi.org/10.1016/j.disc.2022.112967'}
 - {name: 'Orbits of Minimal Parabolic Subgroups Acting on Symmetric k-Varieties Corresponding to k-split Groups (2021). Journal of Algebra and its Applications.', url: 'https://doi.org/10.1142/S0219498821501991'}
 - {name: 'On Involutions of Type O(q,k) over a Field of Characteristic Two (2020), with J. Hutchens and N. Schwarz. Linear Algebra and its Applications, Vol. 593, 228–250.', url: 'https://doi.org/10.1016/j.laa.2020.02.006'}
 - {name: 'Isomorphy Classes of Finite Order Automorphisms of SL(2,k) (2017), with R.W. Benim and A.K. Sutherland. Communications in Algebra, Vol. 45, No. 12.', url: 'https://doi.org/10.1080/00927872.2017.1298770'}
