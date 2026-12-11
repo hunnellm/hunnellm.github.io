@@ -310,19 +310,22 @@ permalink: /cv/
 
     <h3 class="subsection-title">Peer-Reviewed Publications</h3>
     <ol class="pub-list">
+      <li>A Universal Approach to Reconfiguration of Graph Vertex Parameters for Token Jumping and Token Sliding (2026), with N.H. Bong, M. Flagg, J. Hutchens, R. Moruzzi Jr., H. Schuerger, and B. Small. <em>La Matematica</em>, 6(1), Article 1. <a class="pub-link" href="https://doi.org/10.1007/s44007-026-00258-1" target="_blank" rel="noopener">[link]</a></li>
+      <li>Zero forcing propagation time intervals and graphs with fixed propagation time (2026), with D. Ferrero, H.T. Hall, L. Hogben, and B. Small. Accepted, <em>Australasian Journal of Combinatorics</em>. <a class="pub-link" href="https://arxiv.org/abs/2511.16335" target="_blank" rel="noopener">[link]</a></li>
+      <li>The Classification of Graphs on 8 Vertices with Coinciding Zero Forcing Number and Maximum Nullity (2025), with W. Barrett, J. Hutchens, and J. Sinkovic. <em>Electronic Journal of Linear Algebra</em>, 41 (2025), 643–668. <a class="pub-link" href="https://doi.org/10.13001/ela.2025.9635" target="_blank" rel="noopener">[link]</a></li>
+      <li>Topological Symmetry Groups of the Generalized Petersen Graphs (2025), with A. Álvarez, E. Flapan, J. Hutchens, E. Lawrence, P. Lewis, C. Price, and R. Vanderpool. <em>Algebraic and Geometric Topology</em>, 25(8) (2025), 4921–4947. <a class="pub-link" href="https://doi.org/10.2140/agt.2025.25.4921" target="_blank" rel="noopener">[link]</a></li>
+      <li>New Structures and Their Applications to Variants of Zero Forcing and Propagation Time (2025), with L. Hogben, K. Liu, H. Schuerger, B. Small, and Y. Zhang. <em>Electronic Journal of Combinatorics</em>, 32(2), P2.19. <a class="pub-link" href="https://doi.org/10.37236/12237" target="_blank" rel="noopener">[link]</a></li>
+      <li>Fixed Point Groups of Involutions of O(q,k) for a Field of Characteristic 2 (2025), with J. Hutchens. <em>Linear and Multilinear Algebra</em>, 73(2). <a class="pub-link" href="https://doi.org/10.1080/03081087.2024.2340743" target="_blank" rel="noopener">[link]</a></li>
+      <li>Upper Bounds for Positive Semidefinite Propagation Time (2022), with L. Hogben, K. Liu, H. Schuerger, B. Small, and Y. Zhang. <em>Discrete Mathematics</em>, 345, 112967. <a class="pub-link" href="https://doi.org/10.1016/j.disc.2022.112967" target="_blank" rel="noopener">[link]</a></li>
+      <li>Orbits of Minimal Parabolic Subgroups Acting on Symmetric k-Varieties Corresponding to k-split Groups (2021). <em>Journal of Algebra and its Applications</em>. <a class="pub-link" href="https://doi.org/10.1142/S0219498821501991" target="_blank" rel="noopener">[link]</a></li>
+      <li>On Involutions of Type O(q,k) over a Field of Characteristic Two (2020), with J. Hutchens and N. Schwarz. <em>Linear Algebra and its Applications</em>, Vol. 593, 228–250. <a class="pub-link" href="https://doi.org/10.1016/j.laa.2020.02.006" target="_blank" rel="noopener">[link]</a></li>
+      <li>Isomorphy Classes of Finite Order Automorphisms of SL(2,k) (2017), with R.W. Benim and A.K. Sutherland. <em>Communications in Algebra</em>, Vol. 45, No. 12. <a class="pub-link" href="https://doi.org/10.1080/00927872.2017.1298770" target="_blank" rel="noopener">[link]</a></li>
+    </ol>
+
+    <h3 class="subsection-title">Preprints Under Review</h3>
+    <ol class="pub-list">
       <li>Transmission Zero Forcing (2026), with A. Berliner, C. Bozeman, K. Collins, M. Flagg, and V. Furst. Under review, DGMT. <a class="pub-link" href="https://arxiv.org/abs/2606.22246" target="_blank" rel="noopener">[link]</a></li>
-      <li>Zero forcing propagation time intervals and graphs with fixed propagation time (2026), with D. Ferrero, H.T. Hall, and L. Hogben. <em>Australasian Journal of Combinatorics</em>.</li>
-      <li>Machine Learning Applied to the Minimum Rank Problem (2026), with J. Hutchens and K. Urgo. Under review, IEEE MLBD 2026 Conference.</li>
-      <li>Fault Tolerant Zero Forcing (2026). Under review. <a class="pub-link" href="https://arxiv.org/abs/2509.07854" target="_blank" rel="noopener">[link]</a></li>
-      <li>Reconfiguration of zero forcing sets under the PSD and skew forcing rules (2026). Accepted pending revisions. <a class="pub-link" href="https://arxiv.org/abs/2501.03642" target="_blank" rel="noopener">[link]</a></li>
-      <li>The Classification of Graphs on 8 Vertices with Coinciding Zero Forcing Number and Maximum Nullity (2025). <em>Electronic Journal of Linear Algebra</em>, 41 (2025), 643–668. <a class="pub-link" href="https://doi.org/10.13001/ela.2025.7685" target="_blank" rel="noopener">[link]</a></li>
-      <li>Topological Symmetry Groups of the Generalized Petersen Graphs (2025), with A. Alvarez, E. Davis, E. Flapan, J. Hutchens, P. Lewis, C. Price, and R. Vanderpool. <em>Algebraic and Geometric Topology</em>, 25 (2025), 1625–1649. <a class="pub-link" href="https://doi.org/10.2140/agt.2025.25.1625" target="_blank" rel="noopener">[link]</a></li>
-      <li>New Structures and Their Applications to Variants of Zero Forcing and Propagation Time (2025). <em>Electronic Journal of Combinatorics</em>, 32(2), P2.19. <a class="pub-link" href="https://doi.org/10.37236/12298" target="_blank" rel="noopener">[link]</a></li>
-      <li>Fixed Point Groups of Involutions of O(q,k) for a Field of Characteristic 2 (2025), with J. Hutchens. <em>Linear and Multilinear Algebra</em>. <a class="pub-link" href="https://www.tandfonline.com/doi/full/10.1080/03081087.2024.2419689" target="_blank" rel="noopener">[link]</a></li>
-      <li>Upper Bounds for Positive Semidefinite Propagation Time (2022). <em>Discrete Mathematics</em>. <a class="pub-link" href="https://doi.org/10.1016/j.disc.2022.112967" target="_blank" rel="noopener">[link]</a></li>
-      <li>Orbits of Minimal Parabolic Subgroups Acting on Symmetric k-Varieties Corresponding to k-split Groups (2021). <em>Journal of Algebra and its Applications</em>. <a class="pub-link" href="https://doi.org/10.1142/S0219498821500894" target="_blank" rel="noopener">[link]</a></li>
-      <li>On Involutions of Type O(q,k) over a Field of Characteristic Two (2020), with J. Hutchens and N. Schwarz. <em>Linear Algebra and its Applications</em>, Vol. 593, 228–250. <a class="pub-link" href="https://doi.org/10.1016/j.laa.2020.05.017" target="_blank" rel="noopener">[link]</a></li>
-      <li>Isomorphy Classes of Finite Order Automorphisms of SL(2,k) (2017), with R.W. Benim and A.K. Sutherland. <em>Communications in Algebra</em>, Vol. 45, No. 12. <a class="pub-link" href="https://doi.org/10.1080/00927872.2017.1303102" target="_blank" rel="noopener">[link]</a></li>
+      <li>Fault Tolerant Zero Forcing (2026), with A. Brown, Z. Toomer-Sanders, and S. Weber. Under review. <a class="pub-link" href="https://arxiv.org/abs/2509.07854" target="_blank" rel="noopener">[link]</a></li>
     </ol>
 
     <h3 class="subsection-title">Manuscripts in Preparation</h3>
