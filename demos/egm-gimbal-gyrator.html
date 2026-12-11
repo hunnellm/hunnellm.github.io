@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EGM demo: gimbal gyrator</title>
+<style>
+:root{--text-primary:#1f1e1d;--text-secondary:#5f5e5a;--text-muted:#888780;--surface-1:#f3f2ee;--border:#d3d1c7;--radius:8px;--font-mono:ui-monospace,Menlo,Consolas,monospace;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--text-primary:#ecebe6;--text-secondary:#b4b2a9;--text-muted:#888780;--surface-1:#2a2a28;--border:#444441}body{background:#1c1c1a}}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text-primary);max-width:720px;margin:0 auto;padding:16px;line-height:1.5}
+h1{font-size:20px;font-weight:500;margin:0 0 4px}p.sub{color:var(--text-secondary);font-size:14px;margin:0 0 14px}
+button{font:inherit;font-size:14px;padding:6px 12px;border-radius:var(--radius);border:1px solid var(--border);background:transparent;color:var(--text-primary);cursor:pointer}
+button:hover{background:var(--surface-1)}input[type=range]{accent-color:#D85A30}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+</style></head><body>
+<h1>EGM demo: gimbal gyrator</h1>
+<p class="sub">Two masses on a track, joined by a spring and by a gimbaled gyroscope. The rotor spins along the track. Mass u pitches the outer ring about the fixed axis A, and mass v yaws the inner ring about axis B. Set the spin h to 0 to switch the gyroscope off.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px">
+<button id="bu">Drive u (v held)</button><button id="bv">Drive v (u held)</button><button id="bf">Let both go</button>
+</div>
+<div style="display:flex;align-items:center;gap:10px;margin:0 0 6px">
+<label style="font-size:14px;color:var(--text-secondary);min-width:60px">Spin h</label>
+<input type="range" id="hs" min="-1" max="1" step="0.05" value="1" style="flex:1"><span id="hout" style="font-size:14px;font-weight:500;min-width:40px">1.00</span>
+</div>
+<label style="font-size:14px;color:var(--text-secondary);display:flex;align-items:center;gap:6px;margin:0 0 8px"><input type="checkbox" id="ov" checked> Show L, turning and torque</label>
+<canvas id="cv" style="width:100%;height:360px;display:block"></canvas>
+<div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--text-secondary);margin-top:4px">
+<span><span style="display:inline-block;width:10px;height:10px;background:#B4B2A9;border-radius:2px;margin-right:4px"></span>Fixed supports</span>
+<span><span style="display:inline-block;width:10px;height:10px;background:#534AB7;border-radius:2px;margin-right:4px"></span>Outer ring (axis A), driven by u</span>
+<span><span style="display:inline-block;width:10px;height:10px;background:#0F6E56;border-radius:2px;margin-right:4px"></span>Inner ring (axis B), driven by v</span>
+<span><span style="display:inline-block;width:10px;height:10px;background:#D85A30;border-radius:2px;margin-right:4px"></span>Rotor, torque, force</span>
+<span><span style="display:inline-block;width:10px;height:10px;background:#1D9E75;border-radius:2px;margin-right:4px"></span>Turning</span>
+</div>
+<div id="st" style="font-size:13px;color:var(--text-secondary);margin-top:8px;min-height:58px"></div>
+<p style="font-size:13px;color:var(--text-secondary)">How it works. Rod u pushes the top lug of the outer ring, at height R, so q_u = R·θ_A. Rod v pushes a bracket on the inner ring at depth c, on the line of axis A, so q_v = c·θ_B. Turning about A doesn't move that point along the track, so there is no crosstalk to first order. With L = h along the track, dL/dt = h(θ̇_B ŷ − θ̇_A ẑ). The rods have to supply this torque, which gives F_v = g·q̇_u and F_u = −g·q̇_v with g = h/(Rc). If you swap which mass drives which ring, or reverse the spin, the sign of g flips, which reverses the orientation of the edge.</p>
+<script>
+const cv=document.getElementById('cv'),H=360;let W=340;
+function size(){const d=devicePixelRatio||1;W=cv.clientWidth;cv.width=W*d;cv.height=H*d;cv.getContext('2d').setTransform(d,0,0,d,0,0)}size();addEventListener('resize',size);
+let mode='u',t=0,xu=0,xv=0,vu=0,vv=0,phi=0,hs=1;const k=1,kap=1,w=1.8,A0=.25,SC=60,RU=68,CV=34;
+const G=()=>2*hs;
+const st=document.getElementById('st');
+function msg(){const z=Math.abs(hs)<.025;
+if(mode==='u')return z?'No spin, so L = 0. u pitches the outer ring about A, and the whole gimbal tips with it, but turning zero angular momentum takes no torque. Rod v carries no force and the held mass v feels nothing.':'u pitches the outer ring about A, tipping the rotor axis up and down. Turning L that way needs a torque about axis B, which only the inner ring’s rod can supply. So rod v pushes on the held mass: F_v = g·(velocity of u).';
+if(mode==='v')return z?'No spin, so L = 0. v yaws the inner ring about B with no resistance, and rod u carries no force.':'v yaws the inner ring about B, swinging the rotor axis sideways. Turning L that way needs a torque about the fixed axis A, which comes through the outer ring and rod u, with the opposite sign: F_u = −g·(velocity of v).';
+return z?'No spin: the gimbal is just a floppy linkage. Only the middle spring couples u and v, so energy sloshes between them in phase or in opposite phase.':'Both masses are free. The spring and the gimbal both couple them; each mass is pushed in step with the other’s velocity, so they move a quarter-cycle out of step.'}
+function setMode(m){mode=m;t=0;if(m!=='f'){xu=xv=vu=vv=0}else{xu=xv=0;vu=.6;vv=0}st.textContent=msg()}
+document.getElementById('bu').onclick=()=>setMode('u');document.getElementById('bv').onclick=()=>setMode('v');document.getElementById('bf').onclick=()=>setMode('f');
+document.getElementById('hs').oninput=e=>{hs=+e.target.value;document.getElementById('hout').textContent=hs.toFixed(2);st.textContent=msg()};
+function step(dt){t+=dt;phi+=dt*25*hs;const g=G();if(mode==='u'){xu=A0*Math.sin(w*t);vu=A0*w*Math.cos(w*t);xv=vv=0}else if(mode==='v'){xv=A0*Math.sin(w*t);vv=A0*w*Math.cos(w*t);xu=vu=0}else{
+const f=s=>[s[2],s[3],-k*(s[0]-s[1])-kap*s[0]-g*s[3],-k*(s[1]-s[0])-kap*s[1]+g*s[2]];let s=[xu,xv,vu,vv];const k1=f(s),k2=f(s.map((x,i)=>x+dt/2*k1[i])),k3=f(s.map((x,i)=>x+dt/2*k2[i])),k4=f(s.map((x,i)=>x+dt*k3[i]));
+[xu,xv,vu,vv]=s.map((x,i)=>x+dt/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]))}}
+const Ry=(p,a)=>[p[0]*Math.cos(a)+p[2]*Math.sin(a),p[1],-p[0]*Math.sin(a)+p[2]*Math.cos(a)];
+const Rz=(p,b)=>[p[0]*Math.cos(b)-p[1]*Math.sin(b),p[0]*Math.sin(b)+p[1]*Math.cos(b),p[2]];
+const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]);
+function draw(){const ctx=cv.getContext('2d');ctx.clearRect(0,0,W,H);const s=Math.min(W/400,1.4),cx=W/2,cy=145,g=G();
+const cps=Math.cos(.38),sps=Math.sin(.38),ct=Math.cos(.32),stt=Math.sin(.32);const P=p=>{const X=p[0]*cps+p[1]*sps,D=-p[0]*sps+p[1]*cps;return [cx+s*X,cy-s*(p[2]*ct+D*stt)]};
+const poly=(pts,col,lw)=>{ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();pts.map(P).forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke()};
+const fillp=(pts,col)=>{ctx.fillStyle=col;ctx.beginPath();pts.map(P).forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill()};
+const dot=(p,col,rr)=>{const [x,y]=P(p);ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,rr,0,7);ctx.fill()};
+const pin=(p,col)=>{const [x,y]=P(p);ctx.fillStyle='#ffffff';ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,3.2,0,7);ctx.fill();ctx.stroke()};
+const arrow3=(p0,p1,col,lw)=>{poly([p0,p1],col,lw);const [x0,y0]=P(p0),[x1,y1]=P(p1),L=Math.hypot(x1-x0,y1-y0);if(L<4)return;const ux=(x1-x0)/L,uy=(y1-y0)/L;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x1+2*ux,y1+2*uy);ctx.lineTo(x1-9*ux-5*uy,y1-9*uy+5*ux);ctx.lineTo(x1-9*ux+5*uy,y1-9*uy-5*ux);ctx.fill()};
+const arc3=(c,e1,e2,R,amt,col)=>{if(Math.abs(amt)<.04)return;const a0=-.4,a1=a0+Math.sign(amt)*Math.min(Math.abs(amt),1)*4.2,N=24,pts=[];for(let i=0;i<=N;i++){const a=a0+(a1-a0)*i/N;pts.push([0,1,2].map(j=>c[j]+R*(Math.cos(a)*e1[j]+Math.sin(a)*e2[j])))}
+poly(pts,col,3);const [x1,y1]=P(pts[N]),[x0,y0]=P(pts[N-2]),L=Math.hypot(x1-x0,y1-y0)||1,ux=(x1-x0)/L,uy=(y1-y0)/L;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x1+5*ux,y1+5*uy);ctx.lineTo(x1-6*ux-5*uy,y1-6*uy+5*ux);ctx.lineTo(x1-6*ux+5*uy,y1-6*uy-5*ux);ctx.fill()};
+const ring=(T,f,N)=>{const pts=[];for(let i=0;i<=N;i++){pts.push(T(f(i/N*2*Math.PI)))}return pts};
+const txt=getComputedStyle(document.documentElement).getPropertyValue('--text-secondary').trim()||'#73726c';
+const ov=document.getElementById('ov').checked,FR='#B4B2A9',Zt=-105,Yf=-30,Yb=30,RO=56,RI=40,RR=24;
+const XU=xu*SC,XV=xv*SC,Xu=-150+XU,Xv=150+XV;
+const tA=XU/RU,tB=XV/CV;
+const TO=p=>Ry(p,tA),TI=p=>Ry(Rz(p,tB),tA);
+const vHeld=mode==='u',uHeld=mode==='v';
+// track and back things
+poly([[-195,Yf,Zt],[195,Yf,Zt]],'#888780',1);
+poly([[0,RO+8,Zt],[0,RO+8,0]],FR,6);poly([[0,RO,0],[0,RO+8,0]],'#534AB7',3);pin([0,RO+8,0],'#5F5E5A');
+// outer ring (y-z plane), lug, inner pivot stubs
+poly(ring(TO,a=>[0,RO*Math.cos(a),RO*Math.sin(a)],40),'#534AB7',3.5);
+poly([TO([0,0,RO]),TO([0,0,RU])],'#534AB7',3.5);
+poly([TO([0,0,RI]),TO([0,0,RO])],'#534AB7',2.5);poly([TO([0,0,-RI]),TO([0,0,-RO])],'#534AB7',2.5);
+// inner ring (x-z plane) and bracket
+poly(ring(TI,a=>[RI*Math.cos(a),0,RI*Math.sin(a)],40),'#0F6E56',3);
+pin(TO([0,0,RI]),'#0F6E56');pin(TO([0,0,-RI]),'#0F6E56');
+// rotor (y-z plane) on axle along x
+poly([TI([-RI,0,0]),TI([RI,0,0])],'#993C1D',2.5);
+const disc=ring(TI,a=>[0,RR*Math.cos(a),RR*Math.sin(a)],36);fillp(disc,'rgba(216,90,48,0.28)');poly(disc,'#D85A30',1.5);
+for(let i=0;i<3;i++){const a=phi+i*2.094;poly([TI([0,0,0]),TI([0,(RR-2)*Math.cos(a),(RR-2)*Math.sin(a)])],'#993C1D',1.5)}
+dot(TI([0,0,0]),'#993C1D',3);
+poly([TI([RI,0,0]),TI([RI,-CV,0])],'#0F6E56',3.5);
+const bv=TI([RI,-CV,0]),bu=TO([0,0,RU]);
+// front pivot post
+poly([[0,-RO-8,Zt],[0,-RO-8,0]],FR,6);poly([[0,-RO,0],[0,-RO-8,0]],'#534AB7',3);pin([0,-RO-8,0],'#5F5E5A');
+// masses
+const zig=(x0,x1,z)=>{const pts=[];const N=10;for(let i=0;i<=N;i++){const x=x0+(x1-x0)*i/N;pts.push([x,Yf,z+(i>0&&i<N?(i%2?5:-5):0)])}poly(pts,'#888780',1.3)};
+const top=(X,col)=>fillp([[X-20,Yf,-80],[X+20,Yf,-80],[X+20,Yb,-80],[X-20,Yb,-80]],col);
+const front=(X,col)=>fillp([[X-20,Yf,Zt],[X+20,Yf,Zt],[X+20,Yf,-80],[X-20,Yf,-80]],col);
+poly([[-195,Yf,Zt],[-195,Yf,-62]],'#888780',3);poly([[195,Yf,Zt],[195,Yf,-62]],'#888780',3);
+zig(-195,Xu-20,-92);zig(Xu+20,Xv-20,-92);zig(Xv+20,195,-92);
+top(Xu,uHeld?'#B4B2A9':'#5DCAA5');top(Xv,vHeld?'#B4B2A9':'#5DCAA5');
+const pu=[Xu+10,0,RU],pv=[Xv-10,-CV,0];
+poly([[Xu+10,0,-80],pu],'#444441',3);poly([[Xv-10,-CV,-80],pv],'#444441',3);
+front(Xu,uHeld?'#888780':'#1D9E75');front(Xv,vHeld?'#888780':'#1D9E75');
+poly([pu,bu],'#444441',2);poly([bv,pv],'#444441',2);
+pin(pu,'#444441');pin(bu,'#534AB7');pin(pv,'#444441');pin(bv,'#0F6E56');
+ctx.fillStyle='#ffffff';ctx.font='500 13px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+let [a,b]=P([Xu,Yf,-93]);ctx.fillText(uHeld?'u held':'u',a,b);[a,b]=P([Xv,Yf,-93]);ctx.fillText(vHeld?'v held':'v',a,b);ctx.textBaseline='alphabetic';
+const fa=(X,len)=>{if(Math.abs(len)<2)return;arrow3([X,Yf,-124],[X+len,Yf,-124],'#D85A30',2.5)};
+fa(Xu,-g*vv*14);fa(Xv,g*vu*14);
+const dA=(vu*SC)/RU*3,dB=(vv*SC)/CV*1.5;
+if(ov){const C=TI([0,0,0]),Ld=sub(TI([1,0,0]),C);
+if(Math.abs(hs)>.025){const sg=Math.sign(hs);arrow3(add(C,Ld.map(x=>x*(RI+4)*sg)),add(C,Ld.map(x=>x*(RI+4+30*Math.abs(hs))*sg)),'#444441',2.5);
+ctx.font='12px sans-serif';ctx.fillStyle=txt;ctx.textAlign='left';[a,b]=P(add(C,Ld.map(x=>x*(RI+4+30*Math.abs(hs))*sg)));ctx.fillText('L',a+5,b-6)}
+else{ctx.font='12px sans-serif';ctx.fillStyle=txt;ctx.textAlign='left';[a,b]=P(TI([RI,0,10]));ctx.fillText('L = 0',a+6,b-6)}
+const cA=[0,-RO-8,0],cB=TO([0,0,-RO-6]);
+if(mode!=='v')arc3(cA,[0,0,1],[1,0,0],12,dA,'#1D9E75');
+if(mode!=='u')arc3(cB,[1,0,0],[0,1,0],12,dB,'#1D9E75');
+if(mode==='u')arc3(cB,[1,0,0],[0,1,0],17,-dA*hs,'#D85A30');
+if(mode==='v')arc3(cA,[0,0,1],[1,0,0],17,dB*hs*.5,'#D85A30')}
+ctx.font='12px sans-serif';ctx.fillStyle=txt;
+ctx.textAlign='right';[a,b]=P([0,-RO-8,0]);ctx.fillText('axis A (fixed pivot)',a-10,b+4);
+ctx.textAlign='left';[a,b]=P(TO([0,0,-RO-6]));ctx.fillText('axis B',a+20,b+12);
+ctx.textAlign='center';[a,b]=P(TO([0,0,RU]));ctx.fillText('lug',a,b-8);
+ctx.textAlign='left';[a,b]=P(bv);ctx.fillText('bracket',a+6,b+14);
+ctx.textAlign='right';ctx.fillText('outer ring',P(TO([0,-RO*.75,-RO*.66]))[0]-8,P(TO([0,-RO*.75,-RO*.66]))[1]+4);
+ctx.textAlign='left';ctx.fillText('inner ring',P(TI([RI*.75,0,RI*.66]))[0]+8,P(TI([RI*.75,0,RI*.66]))[1]-2);
+ctx.font='12px sans-serif';ctx.textAlign='left';ctx.fillStyle=txt;ctx.fillText('θ_A = '+tA.toFixed(2)+'   θ_B = '+tB.toFixed(2),8,H-8);}
+function loop(){for(let i=0;i<3;i++)step(.006);draw();requestAnimationFrame(loop)}
+setMode('u');loop();
+</script></body></html>

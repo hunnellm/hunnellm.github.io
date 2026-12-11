@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VGM demo: drawn springs</title>
+<style>
+:root{--text-primary:#1f1e1d;--text-secondary:#5f5e5a;--text-muted:#888780;--surface-1:#f3f2ee;--border:#d3d1c7;--radius:8px;--font-mono:ui-monospace,Menlo,Consolas,monospace;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--text-primary:#ecebe6;--text-secondary:#b4b2a9;--text-muted:#888780;--surface-1:#2a2a28;--border:#444441}body{background:#1c1c1a}}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text-primary);max-width:720px;margin:0 auto;padding:16px;line-height:1.5}
+h1{font-size:20px;font-weight:500;margin:0 0 4px}p.sub{color:var(--text-secondary);font-size:14px;margin:0 0 14px}
+button{font:inherit;font-size:14px;padding:6px 12px;border-radius:var(--radius);border:1px solid var(--border);background:transparent;color:var(--text-primary);cursor:pointer}
+button:hover{background:var(--surface-1)}input[type=range]{accent-color:#D85A30}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+</style></head><body>
+<h1>VGM demo: drawn springs</h1>
+<p class="sub">Pinned gyroscopes at the vertices, unit springs on the edges. Pick a graph and a mode; untick Gyroscopes to compare with point masses.</p>
+<div id="gb" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px"></div>
+<div style="display:flex;gap:14px;flex-wrap:wrap;margin:0 0 8px;font-size:14px;color:var(--text-secondary)">
+<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="gy" checked> Gyroscopes</label>
+<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="iso"> Isotropic springs</label>
+<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="cur" checked> Energy current</label>
+<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="tr" checked> Trails</label>
+</div>
+<div style="display:flex;align-items:center;gap:10px;margin:0 0 8px">
+<label style="font-size:14px;color:var(--text-secondary)">Pinning κ</label>
+<input type="range" id="k" min="0.1" max="2" step="0.05" value="0.5" style="flex:1"><span id="kout" style="font-size:14px;font-weight:500;min-width:34px">0.50</span>
+</div>
+<div id="mb" style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px"></div>
+<canvas id="cv" style="width:100%;height:300px;display:block"></canvas>
+<div id="ro" style="background:var(--surface-1);border-radius:var(--radius);padding:10px 14px;font-size:13px;line-height:1.7;margin-top:8px"></div>
+<script>
+function jac(A0){const N=A0.length,A=A0.map(r=>r.slice()),V=[...Array(N)].map((_,i)=>Array(N).fill(0).map((_,j)=>i===j?1:0));
+for(let sw=0;sw<80;sw++){let off=0;for(let p=0;p<N;p++)for(let r=p+1;r<N;r++)off+=A[p][r]*A[p][r];if(off<1e-22)break;
+for(let p=0;p<N;p++)for(let r=p+1;r<N;r++){if(Math.abs(A[p][r])<1e-15)continue;const th=(A[r][r]-A[p][p])/(2*A[p][r]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+for(let k=0;k<N;k++){const a=A[k][p],b=A[k][r];A[k][p]=c*a-s*b;A[k][r]=s*a+c*b}
+for(let k=0;k<N;k++){const a=A[p][k],b=A[r][k];A[p][k]=c*a-s*b;A[r][k]=s*a+c*b}
+for(let k=0;k<N;k++){const a=V[k][p],b=V[k][r];V[k][p]=c*a-s*b;V[k][r]=s*a+c*b}}}
+return{w:A.map((r,i)=>r[i]),V}}
+const mv=(M,x)=>M.map(r=>r.reduce((s,a,k)=>s+a*x[k],0));
+const mm=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,a,k)=>s+a*B[k][j],0)));
+function buildK(pos,E,kap,iso){const n=pos.length,N=2*n,Z=()=>[...Array(N)].map(()=>Array(N).fill(0)),K=Z(),Ks=[];
+for(let i=0;i<N;i++)K[i][i]=kap;
+E.forEach(([u,v])=>{const Ke=Z();if(iso){[0,n].forEach(o=>{Ke[o+u][o+u]+=1;Ke[o+v][o+v]+=1;Ke[o+u][o+v]-=1;Ke[o+v][o+u]-=1})}else{
+let ex=pos[v][0]-pos[u][0],ey=pos[v][1]-pos[u][1];const L=Math.hypot(ex,ey);ex/=L;ey/=L;const r=Array(N).fill(0);r[u]=-ex;r[n+u]=-ey;r[v]=ex;r[n+v]=ey;
+for(let i=0;i<N;i++)for(let j=0;j<N;j++)Ke[i][j]=r[i]*r[j]}
+Ks.push(Ke);for(let i=0;i<N;i++)for(let j=0;j<N;j++)K[i][j]+=Ke[i][j]});return{K,Ks}}
+function Jv(x){const n=x.length/2;return x.map((_,i)=>i<n?x[i+n]:-x[i-n])}
+function vgmModes(K){const N=K.length,n=N/2,{w,V}=jac(K),col=j=>V.map(r=>r[j]);
+const Kh=[...Array(N)].map((_,i)=>[...Array(N)].map((_,j)=>{let s=0;for(let k=0;k<N;k++)s+=V[i][k]*Math.sqrt(Math.max(w[k],0))*V[j][k];return s}));
+const Khi=[...Array(N)].map((_,i)=>[...Array(N)].map((_,j)=>{let s=0;for(let k=0;k<N;k++)s+=V[i][k]/Math.sqrt(Math.max(w[k],1e-12))*V[j][k];return s}));
+const JKh=Kh.map((_,i)=>i<n?Kh[i+n]:Kh[i-n].map(x=>-x));const M=mm(Kh,JKh);
+const C=mm(M.map((_,i)=>M.map(r=>r[i])),M);const e=jac(C);const order=e.w.map((x,i)=>[x,i]).sort((a,b)=>a[0]-b[0]);
+const used=[],modes=[];
+for(const [d2,i] of order){if(modes.length>=n)break;let u=e.V.map(r=>r[i]);
+used.forEach(q=>{const c=q.reduce((s,a,k)=>s+a*u[k],0);u=u.map((x,k)=>x-c*q[k])});
+const nu=Math.hypot(...u);if(nu<.5)continue;u=u.map(x=>x/nu);const d=Math.sqrt(Math.max(d2,0));
+let u2=mv(M,u).map(x=>x/d);const n2=Math.hypot(...u2);u2=u2.map(x=>x/n2);used.push(u,u2);
+let a=mv(Khi,u),b=mv(Khi,u2).map(x=>-x);let s=a.reduce((S,x,k)=>S+x*Jv(b)[k],0);if(s<0){b=b.map(x=>-x);s=-s}
+a=a.map(x=>x/Math.sqrt(s));b=b.map(x=>x/Math.sqrt(s));
+const wv=[...Array(n)].map((_,v)=>a[v]*b[n+v]-a[n+v]*b[v]);modes.push({d,a,b,wv})}
+return modes}
+function modeCurrents(mode,Ks,E){const n=mode.a.length/2,{d,a,b}=mode;
+return E.map(([u,v],k)=>{const p=mv(Ks[k],a),q=mv(Ks[k],b);let j=0;[u,n+u].forEach(i=>{j+=q[i]*a[i]-p[i]*b[i]});return .5*d*j})}
+
+
+function massModes(K){const N=K.length,n=N/2,{w,V}=jac(K);return w.map((x,i)=>[x,i]).sort((p,q)=>p[0]-q[0]).map(([lam,i])=>{const a=V.map(r=>r[i]);return{d:Math.sqrt(Math.max(lam,0)),a,b:Array(N).fill(0),wv:[...Array(n)].map((_,v)=>a[v]*a[v]+a[n+v]*a[n+v])}})}
+const GR={edge:{name:'Single edge',pos:[[-.6,0],[.6,0]],E:[[0,1]]},c4:{name:'Four-cycle',pos:[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]],E:[[0,1],[1,2],[2,3],[3,0]]},
+c4b:{name:'Braced four-cycle',pos:[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]],E:[[0,1],[1,2],[2,3],[3,0],[0,2]]}};
+let gk='c4b',G,n,kap=.5,iso=false,gyro=true,sel=1,K,Ks,modes,z,vel,trails,cur=[];
+const gb=document.getElementById('gb');Object.keys(GR).forEach(k=>{const b=document.createElement('button');b.textContent=GR[k].name;b.onclick=()=>{gk=k;sel=1;rebuild()};gb.appendChild(b)});
+function buttons(){const mb=document.getElementById('mb');mb.innerHTML='';modes.forEach((m,i)=>{const b=document.createElement('button');b.textContent='Mode '+(i+1);b.style.fontSize='13px';b.onclick=()=>{sel=i;excite()};mb.appendChild(b)});
+const k=document.createElement('button');k.textContent='Kick a vertex';k.style.fontSize='13px';k.onclick=()=>{sel=null;z=Array(2*n).fill(0);vel=Array(2*n).fill(0);z[n-1]=.2;z[2*n-1]=-.1;trails=G.pos.map(()=>[]);cur=[];readout()};mb.appendChild(k)}
+function rebuild(){G=GR[gk];n=G.pos.length;({K,Ks}=buildK(G.pos,G.E,kap,iso));modes=gyro?vgmModes(K):massModes(K);if(sel!==null&&sel>=modes.length)sel=0;buttons();if(sel!==null)excite();else{z=z&&z.length===2*n?z:Array(2*n).fill(0);vel=Array(2*n).fill(0);readout()}}
+function excite(){const m=modes[sel];const amp=Math.max(...[...Array(n)].map((_,v)=>Math.hypot(m.a[v],m.a[n+v],m.b[v],m.b[n+v])))||1;z=m.a.map(x=>x*.16/amp);vel=Array(2*n).fill(0);trails=G.pos.map(()=>[]);cur=gyro?modeCurrents(m,Ks,G.E):G.E.map(()=>0);readout()}
+function readout(){const f=x=>(Math.abs(x)<5e-4?0:x).toFixed(3);
+let h=`<div style="color:var(--text-muted);margin-bottom:4px">${gyro?`Gyroscopes: ${n} modes, frequencies = symplectic eigenvalues of N; w = signed share (negative = counter-rotating)`:`Point masses: ${2*n} modes, frequencies = √eigenvalues of N; share = |mode vector at v|²; every mode is a straight-line shake`}</div>`;
+h+=modes.map((m,i)=>`<div style="${i===sel?'font-weight:500;color:var(--text-primary)':'color:var(--text-secondary)'}">Mode ${i+1}: ${gyro?'d':'ω'} = ${f(m.d)} · ${gyro?'w':'share'} = ${m.wv.map(f).join(', ')}</div>`).join('');
+const mx=cur.length?Math.max(...cur.map(Math.abs)):0;
+if(sel!==null)h+=`<div style="color:var(--text-muted);margin-top:4px">Peak edge energy current: ${f(mx)}${gyro?'':' (standing waves carry none)'}</div>`;
+document.getElementById('ro').innerHTML=h}
+document.getElementById('gy').onchange=e=>{gyro=e.target.checked;sel=1;rebuild()};
+document.getElementById('iso').onchange=e=>{iso=e.target.checked;rebuild()};
+document.getElementById('k').oninput=e=>{kap=+e.target.value;document.getElementById('kout').textContent=kap.toFixed(2);rebuild()};
+const cv=document.getElementById('cv'),H=300;let W=340;
+function size(){const d=devicePixelRatio||1;W=cv.clientWidth;cv.width=W*d;cv.height=H*d;cv.getContext('2d').setTransform(d,0,0,d,0,0)}size();addEventListener('resize',size);
+function step(dt){const ad=(a,b,h)=>a.map((x,i)=>x+h*b[i]);
+if(gyro){const f=Z=>Jv(mv(K,Z));const k1=f(z),k2=f(ad(z,k1,dt/2)),k3=f(ad(z,k2,dt/2)),k4=f(ad(z,k3,dt));z=z.map((x,i)=>x+dt/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]))}
+else{const a=Z=>mv(K,Z).map(x=>-x);const k1z=vel,k1v=a(z),k2z=ad(vel,k1v,dt/2),k2v=a(ad(z,k1z,dt/2)),k3z=ad(vel,k2v,dt/2),k3v=a(ad(z,k2z,dt/2)),k4z=ad(vel,k3v,dt),k4v=a(ad(z,k3z,dt));
+z=z.map((x,i)=>x+dt/6*(k1z[i]+2*k2z[i]+2*k3z[i]+k4z[i]));vel=vel.map((x,i)=>x+dt/6*(k1v[i]+2*k2v[i]+2*k3v[i]+k4v[i]))}}
+function draw(){const ctx=cv.getContext('2d');ctx.clearRect(0,0,W,H);const s=Math.min(W/2.4,H/1.6),cx=W/2,cy=H/2,P=G.pos,col=gyro?'#D85A30':'#1D9E75',tcol=gyro?'rgba(216,90,48,0.4)':'rgba(29,158,117,0.4)';
+const X=(v,disp)=>[cx+s*(P[v][0]+(disp?z[v]:0)),cy-s*(P[v][1]+(disp?z[n+v]:0))];
+for(let v=0;v<n;v++){const [x,y]=X(v,0);ctx.strokeStyle='#B4B2A9';ctx.setLineDash([3,3]);ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,s*.2,0,7);ctx.stroke();ctx.setLineDash([])}
+if(gyro&&document.getElementById('cur').checked&&sel!==null&&cur.length){const mx=Math.max(...cur.map(Math.abs));if(mx>1e-6)G.E.forEach(([u,v],k)=>{const j=cur[k];if(Math.abs(j)<.02*mx)return;
+let [x1,y1]=X(u,0),[x2,y2]=X(v,0);if(j<0){[x1,y1,x2,y2]=[x2,y2,x1,y1]}const mx2=(x1+x2)/2,my=(y1+y2)/2,L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,sz=6+10*Math.abs(j)/mx;
+ctx.fillStyle='#534AB7';ctx.beginPath();ctx.moveTo(mx2+sz*ux,my+sz*uy);ctx.lineTo(mx2-sz*.6*ux-sz*.6*uy,my-sz*.6*uy+sz*.6*ux);ctx.lineTo(mx2-sz*.6*ux+sz*.6*uy,my-sz*.6*uy-sz*.6*ux);ctx.fill()})}
+if(document.getElementById('tr').checked){ctx.strokeStyle=tcol;ctx.lineWidth=1.5;trails.forEach(t=>{if(t.length<2)return;ctx.beginPath();t.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke()})}
+G.E.forEach(([u,v])=>{const [x1,y1]=X(u,1),[x2,y2]=X(v,1);ctx.strokeStyle='#888780';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()});
+for(let v=0;v<n;v++){const [x,y]=X(v,1);ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,10,0,7);ctx.fill();ctx.fillStyle='#ffffff';ctx.font='500 12px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(v+1,x,y);
+trails[v].push([x,y]);if(trails[v].length>220)trails[v].shift()}}
+function loop(){for(let i=0;i<4;i++)step(.008);draw();requestAnimationFrame(loop)}
+rebuild();loop();
+</script></body></html>
