@@ -325,7 +325,7 @@ permalink: /cv/
     <h3 class="subsection-title">Preprints Under Review</h3>
     <ol class="pub-list">
       <li>Transmission Zero Forcing (2026), with A. Berliner, C. Bozeman, K. Collins, M. Flagg, and V. Furst. Under review, DGMT. <a class="pub-link" href="https://arxiv.org/abs/2606.22246" target="_blank" rel="noopener">[link]</a></li>
-      <li>Fault Tolerant Zero Forcing (2026), with A. Brown, Z. Toomer-Sanders, and S. Weber. Under review. <a class="pub-link" href="https://arxiv.org/abs/2509.07854" target="_blank" rel="noopener">[link]</a></li>
+      <li>Vertex Fault Tolerant Zero Forcing (2026), with A. Brown, Z. Toomer-Sanders, and S. Weber. Under review. <a class="pub-link" href="https://arxiv.org/abs/2509.07854" target="_blank" rel="noopener">[link]</a></li>
     </ol>
 
     <h3 class="subsection-title">Manuscripts in Preparation</h3>

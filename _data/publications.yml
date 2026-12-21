@@ -1,6 +1,6 @@
 featured:
 - {name: 'Transmission Zero Forcing (2026), with A. Berliner, C. Bozeman, K. Collins, M. Flagg, and V. Furst. Under review, DGMT.', url: 'https://arxiv.org/abs/2606.22246'}
-- {name: 'Fault Tolerant Zero Forcing (2026), with A. Brown, Z. Toomer-Sanders, and S. Weber. Under review.', url: 'https://arxiv.org/abs/2509.07854'}
+- {name: 'Vertex Fault Tolerant Zero Forcing (2026), with A. Brown, Z. Toomer-Sanders, and S. Weber. Under review.', url: 'https://arxiv.org/abs/2509.07854'}
 - {name: 'A Universal Approach to Reconfiguration of Graph Vertex Parameters for Token Jumping and Token Sliding (2026), with N.H. Bong, M. Flagg, J. Hutchens, R. Moruzzi Jr., H. Schuerger, and B. Small. La Matematica, 6(1), Article 1.', url: 'https://doi.org/10.1007/s44007-026-00258-1'}
 - {name: 'Zero forcing propagation time intervals and graphs with fixed propagation time (2026), with D. Ferrero, H.T. Hall, L. Hogben, and B. Small. Accepted, Australasian Journal of Combinatorics.', url: 'https://arxiv.org/abs/2511.16335'}
 - {name: 'The Classification of Graphs on 8 Vertices with Coinciding Zero Forcing Number and Maximum Nullity (2025), with W. Barrett, J. Hutchens, and J. Sinkovic. Electronic Journal of Linear Algebra, 41 (2025), 643–668.', url: 'https://doi.org/10.13001/ela.2025.9635'}
@@ -9,7 +9,7 @@ featured:
 
 index:
 - {name: 'Transmission Zero Forcing (2026), with A. Berliner, C. Bozeman, K. Collins, M. Flagg, and V. Furst. Under review, DGMT.', url: 'https://arxiv.org/abs/2606.22246'}
-- {name: 'Fault Tolerant Zero Forcing (2026), with A. Brown, Z. Toomer-Sanders, and S. Weber. Under review.', url: 'https://arxiv.org/abs/2509.07854'}
+- {name: 'Vertex Fault Tolerant Zero Forcing (2026), with A. Brown, Z. Toomer-Sanders, and S. Weber. Under review.', url: 'https://arxiv.org/abs/2509.07854'}
 - {name: 'A Universal Approach to Reconfiguration of Graph Vertex Parameters for Token Jumping and Token Sliding (2026), with N.H. Bong, M. Flagg, J. Hutchens, R. Moruzzi Jr., H. Schuerger, and B. Small. La Matematica, 6(1), Article 1.', url: 'https://doi.org/10.1007/s44007-026-00258-1'}
 - {name: 'Zero forcing propagation time intervals and graphs with fixed propagation time (2026), with D. Ferrero, H.T. Hall, L. Hogben, and B. Small. Accepted, Australasian Journal of Combinatorics.', url: 'https://arxiv.org/abs/2511.16335'}
 - {name: 'The Classification of Graphs on 8 Vertices with Coinciding Zero Forcing Number and Maximum Nullity (2025), with W. Barrett, J. Hutchens, and J. Sinkovic. Electronic Journal of Linear Algebra, 41 (2025), 643–668.', url: 'https://doi.org/10.13001/ela.2025.9635'}
