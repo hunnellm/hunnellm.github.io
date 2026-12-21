@@ -355,7 +355,8 @@ permalink: /cv/
     <h3 class="subsection-title">External Funding</h3>
     <ul class="cv-list tight">
       <li><strong class="field">AIM SQuaRE</strong> (2026–2028).</li>
-      <li><strong class="field">Collaborate@ICERM proposal</strong>, awarded.</li>
+      <li><strong class="field">Collaborate@ICERM</strong> (2027). Funded week-long research visit to ICERM, Brown University, July 26–30, 2027.</li>
+      <li><strong class="field">ICARM Collaborative Visit</strong> (2027). Funded week-long research visit to ICARM, Carnegie Mellon University, summer 2027.</li>
       <li><strong class="field">PRIMES: Zero Forcing in Graphs and Applications</strong> (2025–2027), $369,599. PI. NSF Award No. 2447261.</li>
       <li><strong class="field">Mosaic Mathematics Research Assistantship Fund</strong> (2024–present), $25,000 annually with renewal.</li>
       <li><strong class="field">UNC Undergraduate Research Award Program: Fault Tolerant Zero Forcing</strong> (2023–2024), $34,997. PI.</li>
