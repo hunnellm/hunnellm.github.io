@@ -383,6 +383,10 @@ permalink: /cv/
 
     <h3 class="subsection-title">Conferences Attended with Undergraduates</h3>
     <ul class="cv-list tight">
+      <li>Southeast International Conference on Combinatorics, Graph Theory, and Computing, Boca Raton, FL, 2027.</li>
+      <li>Joint Mathematics Meetings, Chicago, IL, 2027.</li>
+      <li>NAM MathFest, Winston-Salem State University, 2026.</li>
+      <li>Southeast International Conference on Combinatorics, Graph Theory, and Computing, Boca Raton, FL, 2026.</li>
       <li>Joint Mathematics Meetings, Washington, D.C., 2026. Funded by PRIMES award.</li>
       <li>NAM MathFest, Tennessee State University, 2025. Funded by NAM. <em>Third place, best undergraduate poster presentation: Via Weber.</em></li>
       <li>NAM MathFest, Prairie View A&amp;M, 2024. Funded by NAM.</li>
