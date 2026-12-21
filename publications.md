@@ -29,4 +29,4 @@ title: "Publications"
 
 1. **Transmission Zero Forcing** (2026), with A. Berliner, C. Bozeman, K. Collins, M. Flagg, and V. Furst. Under review, DGMT. [[arXiv:2606.22246](https://arxiv.org/abs/2606.22246)]
 
-2. **Fault Tolerant Zero Forcing** (2026), with A. Brown, Z. Toomer-Sanders, and S. Weber. Under review. [[arXiv:2509.07854](https://arxiv.org/abs/2509.07854)]
+2. **Vertex Fault Tolerant Zero Forcing** (2026), with A. Brown, Z. Toomer-Sanders, and S. Weber. Under review. [[arXiv:2509.07854](https://arxiv.org/abs/2509.07854)]
